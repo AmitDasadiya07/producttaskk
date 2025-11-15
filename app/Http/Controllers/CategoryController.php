@@ -16,7 +16,7 @@ class CategoryController extends Controller
 
         // Optional filter by name
         if ($request->has('search')) {
-            $query->where('name', 'like', '%'.$request->search.'%');
+            $query->where('name', 'like', '%' . $request->search . '%');
         }
 
         $perPage = $request->per_page ?? 10; // Default 10
@@ -47,16 +47,16 @@ class CategoryController extends Controller
     }
 
     // Update category
-  public function update(StoreCategoryRequest $request, Category $category)
-{
-    $category->update($request->validated());
+    public function update(StoreCategoryRequest $request, Category $category)
+    {
+        $category->update($request->validated());
 
-    return response()->json([
-        'status' => true,
-        'message' => 'Category updated successfully',
-        'data' => new CategoryResource($category) // wrap resource inside "data"
-    ]);
-}
+        return response()->json([
+            'status' => true,
+            'message' => 'Category updated successfully',
+            'data' => new CategoryResource($category) // wrap resource inside "data"
+        ]);
+    }
 
 
     // Soft delete category

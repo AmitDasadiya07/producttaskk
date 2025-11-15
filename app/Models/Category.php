@@ -11,10 +11,11 @@ class Category extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['name','description'];
+    protected $fillable = ['name', 'description'];
 
     // Relation with Product
-    public function products() {
+    public function products()
+    {
         return $this->hasMany(Product::class);
     }
 }

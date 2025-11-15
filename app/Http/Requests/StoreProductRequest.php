@@ -24,9 +24,7 @@ class StoreProductRequest extends FormRequest
         ];
     }
 
-    /**
-     * Override failed validation to return JSON response
-     */
+
     protected function failedValidation(Validator $validator)
     {
         throw new HttpResponseException(response()->json([

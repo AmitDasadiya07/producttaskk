@@ -18,7 +18,7 @@ class ProductResource extends JsonResource
                 'id' => $this->category->id,
                 'name' => $this->category->name
             ],
-            'image' => $this->image ? url('storage/'.$this->image) : null,
+            'image' => $this->image ? url('storage/' . $this->image) : null,
             'created_at' => $this->created_at->format('Y-m-d H:i:s'),
             'updated_at' => $this->updated_at->format('Y-m-d H:i:s'),
         ];

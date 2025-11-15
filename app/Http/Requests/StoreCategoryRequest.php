@@ -15,7 +15,7 @@ class StoreCategoryRequest extends FormRequest
 
     public function rules()
     {
-        // Agar update ho raha ho to current category ko ignore karna unique validation me
+
         $categoryId = $this->route('category') ? $this->route('category')->id : null;
 
         return [
@@ -24,9 +24,7 @@ class StoreCategoryRequest extends FormRequest
         ];
     }
 
-    /**
-     * Override failed validation to return JSON response
-     */
+
     protected function failedValidation(Validator $validator)
     {
         throw new HttpResponseException(response()->json([

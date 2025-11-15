@@ -11,19 +11,20 @@ class Product extends Model
 {
     use HasFactory, SoftDeletes;
 
-   protected $fillable = [
-    'name',
-    'price',
-    'category_id',
-    'stock',
-    'status',
-    'description',
-    'image'
-];
+    protected $fillable = [
+        'name',
+        'price',
+        'category_id',
+        'stock',
+        'status',
+        'description',
+        'image'
+    ];
 
 
     // Relation with Category
-    public function category() {
+    public function category()
+    {
         return $this->belongsTo(Category::class);
     }
 }

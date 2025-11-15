@@ -30,7 +30,7 @@ class ProductController extends Controller
             $query->where('price', '<=', $request->max_price);
         }
         if ($request->search) {
-            $query->where('name', 'like', '%'.$request->search.'%');
+            $query->where('name', 'like', '%' . $request->search . '%');
         }
 
         $perPage = $request->per_page ?? 10;
@@ -44,7 +44,7 @@ class ProductController extends Controller
     {
         $validated = $request->validated();
 
-        // Image upload (optional)
+        // Image upload
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('products', 'public');
             $validated['image'] = $path;
@@ -71,7 +71,7 @@ class ProductController extends Controller
     // Update product
     public function update(StoreProductRequest $request, Product $product)
     {
-        
+
         $validated = $request->validated();
 
         // Image upload
